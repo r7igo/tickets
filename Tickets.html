@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#fff7f8" />
+<title>A Little Something for You</title>
+<style>
+  :root {
+    --ink: #48343d;
+    --muted: #8d737d;
+    --rose: #c77f96;
+    --rose-dark: #a85d78;
+    --rose-pale: #f8e8ed;
+    --paper: #fffdfb;
+    --edge: #e9cbd5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 34px 15px 42px;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 12%, rgba(232,192,205,.28) 0 2px, transparent 3px),
+      radial-gradient(circle at 88% 82%, rgba(232,192,205,.24) 0 2px, transparent 3px),
+      #fff7f8;
+    background-size: 34px 34px, 42px 42px, auto;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .page { width: min(100%, 860px); margin: 0 auto; }
+  .page-heading { text-align: center; margin: 0 auto 25px; }
+  .page-eyebrow {
+    margin: 0 0 8px;
+    color: var(--rose-dark);
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .page-heading h1 {
+    margin: 0;
+    font-size: clamp(28px, 5.5vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+  }
+  .page-subtitle {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font: 14px/1.55 Arial, sans-serif;
+  }
+  .tickets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .ticket {
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid var(--edge);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 18px 55px rgba(135, 76, 98, .13);
+  }
+  .ticket::before, .ticket::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #fff7f8;
+    border: 1.5px solid var(--edge);
+    transform: translateY(-50%);
+  }
+  .ticket::before { left: -15px; }
+  .ticket::after { right: -15px; }
+  .top {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 33px 26px 24px;
+    background: linear-gradient(135deg, #fff9fa 0%, #f9eaf0 100%);
+  }
+  .eyebrow {
+    margin: 0 0 9px;
+    color: var(--rose-dark);
+    font: 700 10px/1.4 Arial, sans-serif;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  .top h2 {
+    margin: 0;
+    font-size: clamp(24px, 3.4vw, 31px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -.035em;
+  }
+  .subtitle { margin: 11px 0 0; color: var(--muted); font: 13px/1.55 Arial, sans-serif; }
+  .ticket-no {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    color: rgba(168,93,120,.65);
+    font: 700 9px/1 Arial, sans-serif;
+    letter-spacing: .13em;
+  }
+  .divider { height: 1px; border-top: 1.5px dashed #dfbdc9; margin: 0 23px; }
+  .content { padding: 24px 25px 27px; text-align: center; }
+  .reward-label {
+    margin: 0 0 8px;
+    color: var(--rose-dark);
+    font: 700 10px/1.3 Arial, sans-serif;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  .reward { margin: 0 auto; max-width: 420px; font-size: 21px; line-height: 1.25; }
+  .reason { margin: 10px auto 0; max-width: 390px; color: var(--muted); font: 13px/1.6 Arial, sans-serif; }
+  .reveal-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: grid-template-rows .45s ease, opacity .35s ease, transform .35s ease;
+  }
+  .reveal-panel > div { overflow: hidden; }
+  .reveal-panel.open { grid-template-rows: 1fr; opacity: 1; transform: translateY(0); }
+  .reward-box {
+    margin: 19px auto 0;
+    padding: 17px 15px 15px;
+    max-width: 420px;
+    border: 1px solid #eed5dd;
+    border-radius: 15px;
+    background: #fff8fa;
+  }
+  .reward-name { margin: 0; color: var(--rose-dark); font-size: 23px; line-height: 1.2; }
+  .reward-copy { margin: 8px 0 0; color: var(--muted); font: 12.5px/1.6 Arial, sans-serif; }
+  .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font: 700 11px/1 Arial, sans-serif;
+    letter-spacing: .025em;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:focus-visible { outline: 3px solid #d9a6b7; outline-offset: 3px; }
+  .primary { color: #fff; background: var(--rose-dark); box-shadow: 0 6px 15px rgba(168, 93, 120, .2); }
+  .primary:hover { background: #934d68; }
+  .secondary { color: var(--rose-dark); border: 1px solid #e8c8d3; background: #fff; }
+  button:disabled { cursor: default; opacity: .7; transform: none; }
+  .status { display: none; margin: 16px auto 0; max-width: 360px; color: var(--rose-dark); font: 700 11px/1.55 Arial, sans-serif; }
+  .status.show { display: block; }
+  .foot { padding: 13px 20px 16px; text-align: center; color: #a18a93; background: #fffafb; font: italic 11px/1.5 Georgia, serif; }
+  .page-foot { margin: 21px 0 0; text-align: center; color: #a18a93; font: italic 12px/1.5 Georgia, serif; }
+  @media (max-width: 650px) {
+    body { padding-top: 25px; }
+    .tickets { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .top { min-height: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    @page { margin: 12mm; }
+    body { padding: 0; background: #fff; }
+    .page { max-width: none; }
+    .page-heading { margin-bottom: 15px; }
+    .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .ticket { box-shadow: none; break-inside: avoid; }
+    .top { min-height: 140px; padding: 28px 16px 18px; }
+    .content { padding: 18px 15px 20px; }
+    .actions, .status { display: none !important; }
+    .reveal-panel { grid-template-rows: 1fr; opacity: 1; transform: none; }
+    .page-foot { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-heading">
+    <h1>A Little Something for You</h1>
+  </header>
+
+  <section class="tickets" aria-label="Your two gift claim tickets">
+    <article class="ticket" data-ticket="chocolate" aria-label="Strawberry Dubai chocolate claim ticket">
+      <span class="ticket-no">GIFT TICKET · 001</span>
+      <header class="top">
+        <h2>Your Sweet Treat Ticket</h2>
+      </header>
+      <div class="divider" aria-hidden="true"></div>
+      <section class="content">
+        <p class="reward-label">This ticket is good for</p>
+        <p class="reward">One very deserved treat</p>
+        <p class="reason">You worked hard, and I'm proud of you. Here's a little something to celebrate.</p>
+        <div class="reveal-panel" aria-hidden="true">
+          <div><div class="reward-box">
+            <p class="reward-name">Strawberry Dubai Chocolate</p>
+            <p class="reward-copy">One delicious strawberry Dubai chocolate, on me. Redeem whenever you're ready.</p>
+          </div></div>
+        </div>
+        <div class="actions">
+          <button class="primary reveal-button" type="button">Reveal my reward</button>
+          <button class="secondary print-button" type="button">Print tickets</button>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+      </section>
+      <footer class="foot">A small congratulations, with lots of love.</footer>
+    </article>
+
+    <article class="ticket" data-ticket="game" aria-label="Doki Doki Literature Club holiday gift ticket">
+      <span class="ticket-no">GIFT TICKET · 002</span>
+      <header class="top">
+        <h2>A Little Holiday Surprise</h2>
+      </header>
+      <div class="divider" aria-hidden="true"></div>
+      <section class="content">
+        <p class="reward-label">This ticket is good for</p>
+        <p class="reward">One game, picked just for you</p>
+        <p class="reason">A little holiday present (more coming) from me to you. Please screenshare the game.</p>
+        <div class="reveal-panel" aria-hidden="true">
+          <div><div class="reward-box">
+            <p class="reward-name">Doki Doki Literature Club!</p>
+            <p class="reward-copy">Your very own copy of the game, gifted by me. Redeem this ticket whenever you're ready.</p>
+          </div></div>
+        </div>
+        <div class="actions">
+          <button class="primary reveal-button" type="button">Reveal my gift</button>
+          <button class="secondary print-button" type="button">Print tickets</button>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+      </section>
+      <footer class="foot">I'll do anything for my sweet angel</footer>
+    </article>
+  </section>
+</main>
+<script>
+(() => {
+  const tickets = document.querySelectorAll('[data-ticket]');
+  tickets.forEach((ticket) => {
+    const key = `gift-claim-ticket-${ticket.dataset.ticket}-v1`;
+    const panel = ticket.querySelector('.reveal-panel');
+    const mainButton = ticket.querySelector('.reveal-button');
+    const printButton = ticket.querySelector('.print-button');
+    const status = ticket.querySelector('.status');
+    let revealed = false;
+    let claimed = false;
+
+    try {
+      const saved = localStorage.getItem(key);
+      revealed = saved === 'revealed' || saved === 'claimed';
+      claimed = saved === 'claimed';
+    } catch (_) {}
+
+    function showPanel() {
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+    }
+    function showClaimed() {
+      claimed = true;
+      revealed = true;
+      showPanel();
+      status.textContent = 'CLAIMED — This gift is yours. I can’t wait to give it to you.';
+      status.classList.add('show');
+      mainButton.textContent = 'Already claimed';
+      mainButton.disabled = true;
+    }
+    function showRevealed() {
+      revealed = true;
+      showPanel();
+      status.textContent = 'Your gift is ready whenever you are.';
+      status.classList.add('show');
+      mainButton.textContent = 'Claim this gift';
+      try { localStorage.setItem(key, 'revealed'); } catch (_) {}
+    }
+
+    if (claimed) {
+      showClaimed();
+    } else if (revealed) {
+      showPanel();
+      status.textContent = 'Your gift is ready whenever you are.';
+      status.classList.add('show');
+      mainButton.textContent = 'Claim this gift';
+    }
+
+    mainButton.addEventListener('click', () => {
+      if (claimed) return;
+      if (!revealed) {
+        showRevealed();
+        return;
+      }
+      try { localStorage.setItem(key, 'claimed'); } catch (_) {}
+      showClaimed();
+    });
+    printButton.addEventListener('click', () => window.print());
+  });
+})();
+</script>
+</body>
+</html>
